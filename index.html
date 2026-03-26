@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>170 лет Благовещенску </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', serif;
+            background: #fef7e8;
+            color: #2c2418;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* навигация */
+        .main-nav {
+            background: #1e3a2f;
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo a {
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: #f7d44a;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fef0cf;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 1rem;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: #ffd966;
+            border-bottom-color: #ffd966;
+        }
+
+        /* герой */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1583422409519-1f2b5e0ad5c7?w=1600&auto=format') center/cover no-repeat;
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            margin-bottom: 0.75rem;
+        }
+        .hero-content p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            background: rgba(0,0,0,0.5);
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            margin: 1rem auto;
+        }
+        .btn {
+            display: inline-block;
+            background: #c27e3a;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            margin-top: 1rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background: #9b5e2a;
+            transform: scale(1.02);
+        }
+
+        /* контейнеры */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        section {
+            margin-bottom: 3rem;
+            background: #fffcf5;
+            border-radius: 28px;
+            padding: 1.8rem;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+        }
+        h2 {
+            font-size: 2rem;
+            border-left: 8px solid #c27e3a;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            color: #2c4b3a;
+        }
+        h3 {
+            font-size: 1.5rem;
+            margin: 1rem 0 0.5rem;
+            color: #3e2a1f;
+        }
+
+        /* сетка мест */
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .place-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: all 0.2s ease;
+            border: 1px solid #e0e8f0;
+        }
+        .place-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 30px rgba(10, 47, 68, 0.15);
+            border-color: #f5a623; 
+     }
+        .place-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .place-img:hover {
+            transform: scale(1.02);
+        }
+        .card-content {
+            padding: 1rem 1.4rem 1.4rem;
+        }        
+        .historical-fact {
+            background: #e9e0d3;
+            padding: 1.2rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            margin: 1.5rem 0;
+            border-radius: 28px;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .events-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .event-item {
+            background: #f9f2e2;
+            padding: 1rem 1.5rem;
+            border-radius: 32px;
+            flex: 1 1 220px;
+            border-left: 6px solid #c27e3a;
+        }
+        .external-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .ext-link {
+            background: #2c4b3a;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .ext-link:hover {
+            background: #1e3a2f;
+        }
+        footer {
+            background: #1e3a2f;
+            color: #ddcfb0;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+         }
+        
+        /* Модальное окно для увеличенных фото */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            cursor: pointer;
+        }
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 12px;
+            object-fit: contain;
+        }
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+            transition: 0.3s;
+        }
+        .close-modal:hover {
+            color: #c27e3a;
+        }
+        
+        /* Кнопка "Наверх" */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: #c27e3a;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            border: none;
+        }
+        
+        .scroll-to-top:hover {
+            background-color: #9b5e2a;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        @media (max-width: 700px) {
+            .hero-content h1 { font-size: 2rem; }
+            .main-nav { flex-direction: column; text-align: center; }
+            .nav-links { justify-content: center; }
+            .modal-content { max-width: 95%; max-height: 95%; }
+            .close-modal { top: 10px; right: 20px; font-size: 30px; }
+            .scroll-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="main-nav">
+    <div class="logo"><a href="#">Благовещенск ✦ 170 лет</a></div>
+    <ul class="nav-links">
+        <li><a href="#history">История</a></li>
+        <li><a href="#places">Значимые места</a></li>
+        <li><a href="#video">Видео</a></li>
+        <li><a href="#events">Мероприятия</a></li>
+        <li><a href="#sources">Ссылки</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <h1>170 лет городу Благовещенску</h1>
+        <p>1856 — 2026 | Город на великом Амуре, форпост России, сокровищница истории и культуры</p>
+        <a href="#places" class="btn">Открыть маршрут по местам</a>
+    </div>
+</header>
+
+<main class="container">
+    <!-- ИСТОРИЧЕСКИЕ ФАКТЫ + ДОКУМЕНТЫ -->
+    <section id="history">
+        <h2> Исторические вехи и документы</h2>
+        <div class="historical-fact">
+            <strong> 1856 год</strong> — основан Усть-Зейский военный пост (будущий Благовещенск). В 1858 году переименован в Благовещенск в честь Благовещенской церкви.
+        </div>
+        <div class="historical-fact">
+            <strong> 19 мая 1858 года</strong> — подписан Айгунский договор, закрепивший границу по реке Амур. Город стал крупным торговым и административным центром.
+        </div>
+        <div class="historical-fact">
+            <strong> XX век:</strong> В 1930-е годы город — промышленный и культурный центр Амурской области. В годы Великой Отечественной — важный тыловой узел.
+        </div>
+        <div class="historical-fact">
+            <strong> Современность:</strong> 2026 год — торжества в честь 170-летия, открытие обновленной набережной и фестиваль «Амурские волны».
+        </div>
+    </section>
+
+    <!-- ЗНАЧИМЫЕ МЕСТА С НАВИГАЦИЕЙ ОТ МЕСТА К МЕСТУ -->
+    <section id="places">
+        <h2> Значимые места: навигация по городу</h2>
+        <p style="margin-bottom: 1rem;"> Пройдите по маршруту главных достопримечательностей. Нажмите на  навигационные ссылки.</p>
+        <div class="places-grid" id="placesGrid">
+            <!-- Триумфальная арка -->
+            <div class="place-card" id="place-arka">
+            <img class="place-img" src="галерея\1.jpg" alt="Триумфальная арка Благовещенск" loading="lazy">
+                <div class="card-content">             
+                    <h3>Триумфальная арка</h3>
+                    <p>Построена в 1891 году в честь прибытия цесаревича Николая (будущего императора). Восстановлена в 2005-м. Символ города.</p>
+                                                   
+                    <a href="#place-museum" class="btn" style="padding:0.4rem 1rem; font-size:0.85rem; margin-top:0.6rem; display:inline-block;">➡ Далее: Краеведческий музей</a>
+                </div>
+            </div>
+            <!-- Краеведческий музей им. Г.С. Новикова-Даурского -->
+            <div class="place-card" id="place-museum">
+                <img class="place-img" src="галерея\2.jpg" alt="Краеведческий музей Благовещенск" loading="lazy" >
+                    <div class="card-content"> 
+                    <h3>Краеведческий музей</h3>
+                    <p>Один из старейших на Дальнем Востоке (основан в 1891). Уникальные экспонаты: мамонт, коллекции, история освоения Амура.</p>
+                    
+                       
+                                           <a href="#place-pereprava" class="btn" style="padding:0.4rem 1rem; font-size:0.85rem;">➡ Далее: Набережная и паромная переправа</a>
+                </div>
+            </div>
+            <!-- Набережная и памятник Муравьеву-Амурскому -->
+            <div class="place-card" id="place-pereprava">
+                <img class="place-img" src="галерея\3.jpg" alt="Набережная Амура Благовещенск" loading="lazy" >
+                <div class="card-content">
+                    <div class="card-content"> 
+                    <h3>Набережная Амура</h3>
+                    <p>Вид на китайский город Хэйхэ. Памятник Н.Н. Муравьеву-Амурскому, прогулочная зона, ротонда. Сердце городских торжеств.</p>
+                                       <a href="#place-arka" class="btn" style="padding:0.4rem 1rem; font-size:0.85rem;"> К началу маршрута (арка)</a>
+                </div>
+            </div>
+        </div>
+     
+    </section>
+
+    <!-- ВИДЕО МАТЕРИАЛЫ -->
+    <section id="video">
+        <h2> Видео:День основания Благовещенска / День в истории. 2 июня</h2>
+        <div class="video-wrapper">
+            <iframe width="560" height="315" src=https://vkvideo.ru/video-55490878_456509629 allowfullscreen></iframe>
+        </div>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1rem;">
+           
+        </div>
+    </section>
+
+    <!-- МЕРОПРИЯТИЯ К ЮБИЛЕЮ -->
+    <section id="events">
+        <h2> Мероприятия в честь 170-летия (2026)</h2>
+        <div class="events-list">
+            <div class="event-item">
+                <strong> 22–24 мая</strong><br>
+                Фестиваль «Амурские волны» — духовой оркестр, ретро-парад, фейерверк на набережной.
+            </div>
+            <div class="event-item">
+                <strong> 12 июня</strong><br>
+                Торжественное открытие обновлённой Триумфальной арки и световое шоу.
+            </div>
+            <div class="event-item">
+                <strong> 15 августа</strong><br>
+                Историческая реконструкция «Основание поста 1856» в парке Дружбы.
+            </div>
+            <div class="event-item">
+                <strong> 4–6 сентября</strong><br>
+                Культурный форум «Амур – река дружбы» с участием делегаций из Китая.
+            </div>
+            <div class="event-item">
+                <strong> 1–30 октября</strong><br>
+                Выставка архивных документов «170 лет: от поста до мегаполиса» в краеведческом музее.
+            </div>
+        </div>
+        <p style="margin-top: 1rem;">Все мероприятия бесплатны для жителей и гостей. Подробная программа на официальном портале администрации.</p>
+    </section>
+
+    <!-- ВНЕШНИЕ ИСТОЧНИКИ И ДОКУМЕНТЫ -->
+    <section id="sources">
+        <h2> Внешние источники, документы и ресурсы</h2>
+        <div class="external-links">
+            <a href="https://admblag.ru/" target="_blank" class="ext-link"> Официальный сайт администрации</a>
+            <a href="https://amurmuseum.ru/" target="_blank" class="ext-link"> Амурский областной краеведческий музей</a>
+            <a href="https://amur.info/" target="_blank" class="ext-link"> Новости Благовещенска (Amur.info)</a>
+            <a href="https://vestiprim.ru/news/150499-16-29-maja-1858-goda-mezhdu-rossiej-i-kitaem-i-podpisan-ajgunskij-dogovorju-den-v-istorii.html"  target="_blank" class="ext-link">  Айгунский договор </a>
+            <a href="https://www.amurarhiv.ru/events/facts/1336/ "target="_blank" class="ext-link"> Архивные фото 1856-2026</a>
+            <a href="https://www.komandirovka.ru/sights/blagovechensk/map/" "target="_blank" class="ext-link"> Интерактивная карта достопримечательностей</a>
+        </div>
+        <div style="margin-top: 1.5rem; background: #e9e0d3; padding: 1rem; border-radius: 24px;">
+            <strong> Рекомендуемая литература:</strong> «Благовещенск. От крепости к городу» (В.А. Обертас), «Очерки истории Приамурья», путеводитель «Золотое кольцо Амура».
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Сайт к 170-летию города Благовещенска.</p>
+    <p> Приглашаем на праздничные мероприятия! #Благовещенск170</p>
+</footer>
+
+<!-- Модальное окно для увеличения фото -->
+<div id="imageModal" class="modal">
+    <span class="close-modal">&times;</span>
+    <img class="modal-content" id="modalImage">
+</div>
+
+<!-- Кнопка "Наверх" -->
+<button class="scroll-to-top" id="scrollToTopBtn" aria-label="Наверх">↑</button>
+
+<!-- Плавная навигация и якоря + дополнительная навигация мест + фото увеличивалка -->
+<script>
+    // Добавим плавный скроллинг для всех внутренних ссылок с якорями
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId === "#" || targetId === "") return;
+            const targetElement = document.querySelector(targetId);
+            if(targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                // небольшая подсветка после перехода
+                targetElement.style.transition = 'background 0.3s';
+                targetElement.style.backgroundColor = '#fef0cf';
+                setTimeout(() => { targetElement.style.backgroundColor = ''; }, 800);
+            }
+        });
+    });
+
+    // Дополнительно: навигация от места к месту с акцентом (при клике на кнопки "далее")
+    const moveButtons = document.querySelectorAll('.place-card .btn');
+    moveButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            const link = this.getAttribute('href');
+            if(link && link.startsWith('#')) {
+                e.preventDefault();
+                const dest = document.querySelector(link);
+                if(dest) {
+                    dest.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    dest.style.boxShadow = '0 0 0 3px #f5a623';
+                    setTimeout(() => { dest.style.boxShadow = ''; }, 1000);
+                }
+            }
+        });
+    });
+    
+    // Функционал увеличения фото (клик на изображения значимых мест)
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    const closeModal = document.querySelector('.close-modal');
+    
+    // Находим все изображения с классом place-img
+    const placeImages = document.querySelectorAll('.place-img');
+    placeImages.forEach(img => {
+        img.addEventListener('click', function(e) {
+            e.stopPropagation();
+            modal.style.display = 'block';
+            modalImg.src = this.src;
+            modalImg.alt = this.alt;
+            document.body.style.overflow = 'hidden'; // запрещаем скролл фона
+        });
+    });
+    
+    // Закрытие модального окна
+    function closeModalWindow() {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    
+    closeModal.addEventListener('click', closeModalWindow);
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            closeModalWindow();
+        }
+    });
+    
+    // Закрытие по Escape
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.style.display === 'block') {
+            closeModalWindow();
+        }
+    });
+    
+    // Кнопка "Наверх"
+    const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+    
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            scrollToTopBtn.classList.add('show');
+        } else {
+            scrollToTopBtn.classList.remove('show');
+        }
+    });
+    
+    scrollToTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+</script>
+</body>
+</html>
